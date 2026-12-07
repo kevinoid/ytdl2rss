@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
 # PYTHON_ARGCOMPLETE_OK
-"""
-Create podcast RSS from youtube-dl info JSON.
+r"""
+Create podcast RSS from youtube-dl --write-info-json JSON files.
+
+For example, to create podcast RSS for a YouTube playlist, run::
+
+    youtube-dl \
+        --write-info-json \
+        --write-thumbnail \
+        --extract-audio \
+        --output '%(autonumber)s-%(title)s-%(id)s.%(ext)s' \
+        https://www.youtube.com/playlist?list=ABC123
+    ytdl2rss ./*.info.json >podcast.rss
 
 The info JSON produced by youtube-dl is not formally specified, although
 attempts have been made to do so, such as
